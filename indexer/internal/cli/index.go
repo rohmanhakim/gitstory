@@ -2,7 +2,10 @@ package cli
 
 import (
 	"fmt"
+	"time"
 
+	"github.com/go-git/go-git/v5"
+	"github.com/go-git/go-git/v5/plumbing/object"
 	"github.com/spf13/cobra"
 )
 
@@ -23,7 +26,27 @@ Indexing is the foundation for all higher-level GitStory features such as:
 Without indexing, the GitStory engine cannot perform retrieval or generate
 summaries.`,
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("index called")
+		fmt.Println("indexing logs:")
+		repo, err := git.PlainOpen(args[0])
+		if err != nil {
+			panic("Failed to open Repository!")
+		}
+		// ... retrieves the commit history
+		since := time.Date(2019, 1, 1, 0, 0, 0, 0, time.UTC)
+		until := time.Date(2019, 7, 30, 0, 0, 0, 0, time.UTC)
+		commitIter, err := repo.Log(&git.LogOptions{Since: &since, Until: &until})
+		if err != nil {
+			panic("Failed to log the Repository!")
+		}
+		// ... just iterates over the commits, printing it
+		err = commitIter.ForEach(func(c *object.Commit) error {
+			fmt.Println(c)
+
+			return nil
+		})
+		if err != nil {
+			panic("Failed to iterate commits of a certain Logs!")
+		}
 	},
 }
 

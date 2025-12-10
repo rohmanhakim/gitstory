@@ -11,6 +11,7 @@
             "mode": "debug",
             "program": "${workspaceFolder}/cmd/gitstory",
             "args": [
+                "index","${workspaceFolder}/../test-repo/fzf"
             ],
             "env": {
                 "GO_ENV": "development"
