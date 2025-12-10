@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Go Backend: Debug Git Extractor",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/cmd/",
+      "args": [
+        "--repo", "${workspaceFolder}/test-repos/home-assistant",
+        "--output", "${workspaceFolder}/data/git_history.json"
+      ],
+      "env": {
+        "GO_ENV": "development"
+      }
+    },
+  ]
+}
